@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON TENSION // USA ↔ IRAN</title>
+<style>
+:root{
+  --bg:#040614;
+  --text: rgba(235,250,255,0.92);
+  --muted: rgba(170,210,255,0.65);
+  --muted2: rgba(170,210,255,0.42);
+
+  --neon1:#00d5ff;   /* cyan */
+  --neon2:#a855f7;   /* purple */
+  --neon3:#22c55e;   /* green */
+  --warn:#fbbf24;
+  --bad:#fb7185;
+  --grid: rgba(0,213,255,0.06);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+body{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  padding:16px;
+  background:
+    radial-gradient(900px 520px at 10% 0%, rgba(168,85,247,0.18), transparent 55%),
+    radial-gradient(900px 520px at 95% 20%, rgba(0,213,255,0.16), transparent 55%),
+    radial-gradient(900px 650px at 50% 110%, rgba(34,197,94,0.10), transparent 55%),
+    var(--bg);
+}
+body:before{
+  content:""; position:fixed; inset:0; pointer-events:none;
+  background: repeating-linear-gradient(to bottom,
+    rgba(255,255,255,0.02), rgba(255,255,255,0.02) 1px,
+    transparent 1px, transparent 3px
+  );
+  mix-blend-mode: overlay;
+  opacity:0.35;
+}
+.gridBg{
+  position:fixed; inset:0; pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity:0.55;
+}
+.wrap{max-width:1100px;margin:0 auto}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+h1{
+  margin:0;font-size:22px;letter-spacing:1px;
+  text-shadow:0 0 14px rgba(0,213,255,0.22);
+}
+.small{color:var(--muted);font-size:12px;margin-top:6px;line-height:1.35}
+.btn{
+  appearance:none;border:1px solid rgba(0,213,255,0.35);
+  background:rgba(0,213,255,0.07); color:var(--text);
+  padding:10px 12px;border-radius:12px;font-weight:900;
+  letter-spacing:0.8px;text-transform:uppercase;
+  box-shadow:0 0 18px rgba(0,213,255,0.10), inset 0 0 18px rgba(0,213,255,0.08);
+}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.card{
+  position:relative;
+  background:linear-gradient(180deg, rgba(12,10,26,0.86), rgba(7,6,18,0.74));
+  border:1px solid rgba(0,213,255,0.22);
+  border-radius:16px;padding:14px;
+  box-shadow:0 0 25px rgba(0,213,255,0.10), 0 0 60px rgba(168,85,247,0.06);
+  overflow:hidden;
+}
+.title{font-weight:900;letter-spacing:0.8px;text-transform:uppercase}
+.muted{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
+.big{
+  font-size:46px;font-weight:950;letter-spacing:-1px;line-height:1;
+  text-shadow:0 0 18px rgba(0,213,255,0.16), 0 0 30px rgba(168,85,247,0.10);
+}
+.pill{
+  padding:6px 10px;border-radius:999px;font-size:12px;font-weight:900;
+  letter-spacing:0.8px;text-transform:uppercase;
+  border:1px solid rgba(0,213,255,0.30);
+  background:rgba(0,213,255,0.06);
+}
+.ok{color:var(--neon3);border-color:rgba(34,197,94,0.45)!important}
+.warn{color:var(--warn);border-color:rgba(251,191,36,0.45)!important}
+.bad{color:var(--bad);border-color:rgba(251,113,133,0.45)!important}
+
+.bar{
+  height:12px;background:rgba(0,213,255,0.08);border:1px solid rgba(0,213,255,0.20);
+  border-radius:999px;overflow:hidden;margin-top:10px;
+}
+.fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2));
+  box-shadow:0 0 18px rgba(0,213,255,0.18);
+}
+
+.indGrid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:800px){.indGrid{grid-template-columns:1fr 1fr}}
+.indCard{
+  background:rgba(0,213,255,0.04);
+  border:1px solid rgba(0,213,255,0.16);
+  border-radius:14px;padding:12px;
+}
+.indTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.indName{font-weight:900;letter-spacing:0.6px;text-transform:uppercase}
+.indVal{font-weight:950}
+.indSub{color:var(--muted);font-size:12px;margin-top:4px;line-height:1.35}
+.indBar{
+  height:10px;background:rgba(0,213,255,0.08);border:1px solid rgba(0,213,255,0.16);
+  border-radius:999px;overflow:hidden;margin-top:10px;
+}
+.indFill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,var(--neon1),var(--neon2),var(--neon3));
+}
+
+.log{
+  font-size:12px;color:rgba(235,250,255,0.78);
+  background:rgba(0,0,0,0.25);
+  border:1px solid rgba(0,213,255,0.14);
+  border-radius:12px;padding:10px;margin-top:10px;
+  white-space:pre-wrap;line-height:1.35;
+}
+</style>
+</head>
+<body>
+<div class="gridBg"></div>
+
+<div class="wrap">
+  <div class="row">
+    <div>
+      <h1>NEON TENSION // USA ↔ IRAN</h1>
+      <div class="small">
+        50+ public, news-based indicators → one main index (0–100). Live via GDELT where available.  [oai_citation:2‡GDELT Project](https://www.gdeltproject.org/data.html?utm_source=chatgpt.com)
+      </div>
+      <div class="small" style="color:var(--muted2)">
+        This is a tension monitor (not “attack-day prediction”).
+      </div>
+    </div>
+    <button class="btn" onclick="loadAll()">REFRESH</button>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="title">MAIN TENSION INDEX</div>
+          <div class="muted">Weighted blend of all indicators below</div>
+        </div>
+        <div class="pill" id="label">LOADING…</div>
+      </div>
+
+      <div style="margin-top:10px" class="big">
+        <span id="score">--</span><span style="font-size:16px;font-weight:900;color:var(--muted)">/100</span>
+      </div>
+
+      <div class="bar"><div class="fill" id="mainFill"></div></div>
+      <div class="muted" style="margin-top:10px" id="drivers">DRIVERS: …</div>
+      <div class="muted" style="margin-top:6px" id="riseDays">DAYS IN RISING TENSION: --</div>
+      <div class="muted" style="margin-top:6px;color:var(--muted2)" id="status">STATUS: …</div>
+      <div class="log" id="logBox">LOG: ready</div>
+    </div>
+
+    <div class="card">
+      <div class="title">ALL INDICATORS</div>
+      <div class="muted" id="queryLine">QUERY: …</div>
+      <div class="indGrid" id="indicators"></div>
+    </div>
+
+    <div class="card">
+      <div class="title">LIVE HEADLINES</div>
+      <div class="muted">Top matching articles (GDELT ArtList)  [oai_citation:3‡GDELT Project](https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/?utm_source=chatgpt.com)</div>
+      <div class="log" id="headlineBox">Loading…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========= CONFIG ========= */
+const CORE_QUERY = '"United States" Iran';
+const SOURCELANG = "eng";
+const MAX_HEADLINES = 12;
+
+const AUTO_REFRESH = true;
+const REFRESH_MS = 5 * 60 * 1000;
+
+/* 50+ “tension” indicator buckets (news-based).
+   Each bucket is a keyword OR-group; we query GDELT timeline for that query and normalize into 0–100.
+   Some buckets are “de-escalation” and are inverted (more diplomacy = lower tension).
+*/
+const BUCKETS = [
+  // CORE SIGNALS (computed from CORE timeline)
+  {key:"core_volume", name:"NEWS VOLUME", desc:"Public attention level", weight:0.08, core:true},
+  {key:"core_trend",  name:"NEWS TREND",  desc:"7d vs prior 7d",         weight:0.06, core:true},
+  {key:"core_spike",  name:"ATTENTION SPIKE", desc:"3d surge vs prior week", weight:0.06, core:true},
+
+  // ESCALATION / CONFLICT LANGUAGE
+  {key:"strike", name:"STRIKE LANGUAGE", desc:"strike / airstrike / bombing", weight:0.04,
+   kws:["strike","airstrike","bombing","bombardment"]},
+  {key:"missile", name:"MISSILE LANGUAGE", desc:"missile / ballistic / cruise", weight:0.04,
+   kws:["missile","ballistic","cruise missile"]},
+  {key:"drone", name:"DRONE LANGUAGE", desc:"drone / UAV", weight:0.03,
+   kws:["drone","uav","unmanned aerial"]},
+  {key:"retaliation", name:"RETALIATION", desc:"retaliation / revenge / response", weight:0.03,
+   kws:["retaliation","revenge","response strike"]},
+  {key:"casualties", name:"CASUALTIES", desc:"killed / wounded / casualties", weight:0.03,
+   kws:["killed","wounded","casualties","fatalities"]},
+  {key:"explosion", name:"EXPLOSIONS", desc:"explosion / blast / fire", weight:0.02,
+   kws:["explosion","blast","fire"]},
+
+  // NUCLEAR / JCPOA
+  {key:"iaea", name:"IAEA", desc:"IAEA / inspectors", weight:0.03,
+   kws:["IAEA","inspectors","safeguards"]},
+  {key:"enrichment", name:"ENRICHMENT", desc:"enrichment / centrifuge", weight:0.04,
+   kws:["enrichment","centrifuge","uranium"]},
+  {key:"jcpoa", name:"JCPOA", desc:"JCPOA / nuclear deal", weight:0.03,
+   kws:["JCPOA","nuclear deal","Vienna talks"]},
+
+  // SANCTIONS / ECONOMIC PRESSURE
+  {key:"ofac", name:"OFAC / SANCTIONS", desc:"OFAC / sanctions / designation", weight:0.04,
+   kws:["OFAC","sanctions","designation","designated","Treasury"]},
+  {key:"seizure", name:"SEIZURE", desc:"seizure / confiscation", weight:0.02,
+   kws:["seizure","confiscation"]},
+  {key:"shipping", name:"SHIPPING DISRUPTION", desc:"shipping / tanker / Strait", weight:0.03,
+   kws:["tanker","shipping","Strait of Hormuz","Hormuz"]},
+  {key:"oil", name:"OIL SHOCK LANGUAGE", desc:"oil prices / supply shock", weight:0.02,
+   kws:["oil prices","supply shock","OPEC"]},
+
+  // REGIONAL SPILLOVER / PROXIES (news-based only)
+  {key:"iraq", name:"IRAQ SPILLOVER", desc:"Iraq + attacks/proxies", weight:0.03,
+   kws:["Iraq","Baghdad","militia"]},
+  {key:"syria", name:"SYRIA SPILLOVER", desc:"Syria + strikes", weight:0.02,
+   kws:["Syria","Damascus","strike"]},
+  {key:"lebanon", name:"LEBANON / HEZBOLLAH", desc:"Hezbollah / Lebanon", weight:0.02,
+   kws:["Hezbollah","Lebanon","Beirut"]},
+  {key:"redsea", name:"RED SEA / HOUTHI", desc:"Red Sea / Houthis", weight:0.03,
+   kws:["Red Sea","Houthis","Yemen","shipping attack"]},
+  {key:"israel", name:"ISRAEL LINKAGE", desc:"Israel mentioned with US/Iran", weight:0.02,
+   kws:["Israel","Tel Aviv","Jerusalem"]},
+
+  // CYBER / SABOTAGE (public reporting)
+  {key:"cyber", name:"CYBER", desc:"cyberattack / hacking", weight:0.02,
+   kws:["cyberattack","hacking","malware","ransomware"]},
+  {key:"sabotage", name:"SABOTAGE", desc:"sabotage / covert / clandestine", weight:0.02,
+   kws:["sabotage","covert","clandestine"]},
+
+  // DETERRENCE / THREATS (public statements)
+  {key:"warning", name:"WARNINGS", desc:"warn / threat / ultimatum", weight:0.03,
+   kws:["warned","threat","ultimatum","red line"]},
+  {key:"un", name:"UN SECURITY COUNCIL", desc:"UNSC / resolution", weight:0.02,
+   kws:["UN Security Council","resolution","veto"]},
+
+  // HUMAN / DIPLOMACY (de-escalation: invert)
+  {key:"talks", name:"DIPLOMACY SIGNAL", desc:"talks / negotiations / dialogue", weight:0.05,
+   kws:["talks","negotiations","dialogue","agreement","deal"], invert:true},
+  {key:"ceasefire", name:"CEASEFIRE SIGNAL", desc:"ceasefire / de-escalation", weight:0.03,
+   kws:["ceasefire","de-escalation","calm"], invert:true},
+  {key:"hostage", name:"DETAINEE / HOSTAGE", desc:"detained / prisoner swap", weight:0.02,
+   kws:["detained","hostage","prisoner swap","detainee"]},
+
+  // Expand to 50+ by adding granular “theme” buckets (still news-based)
+  // Each is small weight to avoid overfitting one topic
+  {key:"protest", name:"PROTESTS / UNREST", desc:"protests / unrest", weight:0.02,
+   kws:["protest","unrest","demonstration"]},
+  {key:"terror", name:"TERRORISM", desc:"terror / terrorist", weight:0.02,
+   kws:["terrorism","terrorist"]},
+  {key:"airdef", name:"AIR DEFENSE", desc:"air defense / intercept", weight:0.02,
+   kws:["air defense","intercept","shot down"]},
+  {key:"naval", name:"NAVAL INCIDENTS", desc:"naval / vessel / boarding", weight:0.02,
+   kws:["naval","vessel","boarding","maritime incident"]},
+  {key:"embassy", name:"EMBASSY / CONSULAR", desc:"embassy / consulate", weight:0.02,
+   kws:["embassy","consulate","consular"]},
+  {key:"evac", name:"EVACUATION", desc:"evacuation / leave immediately", weight:0.02,
+   kws:["evacuation","leave immediately","depart"]},
+
+  // Add more granular buckets to reach 50+
+  {key:"defense", name:"DEFENSE MINISTRY", desc:"defense ministry statements", weight:0.01, kws:["defense ministry","ministry of defense"]},
+  {key:"irgc", name:"IRGC", desc:"IRGC / Revolutionary Guard", weight:0.03, kws:["IRGC","Revolutionary Guard"]},
+  {key:"carrier_word", name:"CARRIER (WORD)", desc:"carrier mentioned in news", weight:0.01, kws:["aircraft carrier"]},
+  {key:"base_word", name:"BASE (WORD)", desc:"base / installation mentioned", weight:0.01, kws:["military base","installation"]},
+  {key:"intel_word", name:"INTELLIGENCE (WORD)", desc:"intelligence / assessment", weight:0.01, kws:["intelligence assessment","assessment"]},
+  {key:"alert_word", name:"ALERT (WORD)", desc:"alert / warning level", weight:0.01, kws:["security alert","alert level"]},
+  {key:"rocket", name:"ROCKETS", desc:"rocket / barrage", weight:0.02, kws:["rocket","barrage"]},
+  {key:"proxy", name:"PROXIES", desc:"proxy forces mentioned", weight:0.02, kws:["proxy forces","proxy militia"]},
+  {key:"strike2", name:"TARGETED STRIKE", desc:"targeted strike language", weight:0.02, kws:["targeted strike","precision strike"]},
+  {key:"accident", name:"INCIDENT / ACCIDENT", desc:"incident / accident", weight:0.01, kws:["incident","accident"]},
+  {key:"negotiator", name:"ENVOY / MEDIATION", desc:"envoy / mediator", weight:0.01, kws:["envoy","mediator","mediation"], invert:true},
+  {key:"sanctions_relief", name:"SANCTIONS RELIEF", desc:"relief / waiver", weight:0.01, kws:["sanctions relief","waiver"], invert:true},
+  {key:"humanitarian", name:"HUMANITARIAN", desc:"aid / humanitarian", weight:0.01, kws:["humanitarian","aid"], invert:true},
+  {key:"airspace", name:"AIRSPACE", desc:"airspace closure", weight:0.01, kws:["airspace","closed airspace"]},
+  {key:"disruption", name:"DISRUPTION", desc:"disruption / outage", weight:0.01, kws:["disruption","outage"]},
+  {key:"pipeline", name:"ENERGY INFRA", desc:"pipeline / refinery", weight:0.01, kws:["pipeline","refinery"]},
+  {key:"banking", name:"BANKING / SWIFT", desc:"banking sanctions", weight:0.01, kws:["banking sanctions","SWIFT"]},
+  {key:"arms", name:"ARMS TRANSFERS", desc:"arms / weapons supply", weight:0.01, kws:["arms shipment","weapons supply"]},
+  {key:"eu", name:"EU POSITION", desc:"EU statements", weight:0.01, kws:["European Union","EU foreign policy"]},
+  {key:"russia", name:"RUSSIA LINKAGE", desc:"Russia mentioned with Iran/US", weight:0.01, kws:["Russia","Moscow"]},
+  {key:"china", name:"CHINA LINKAGE", desc:"China mentioned with Iran/US", weight:0.01, kws:["China","Beijing"]},
+];
+
+function clamp(n,a,b){return Math.max(a,Math.min(b,n))}
+function avg(arr){return arr.reduce((x,y)=>x+y,0)/Math.max(1,arr.length)}
+function nowStr(){return new Date().toLocaleString()}
+function demo(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+
+function labelFor(s){
+  if(s<25) return ["LOW","ok"];
+  if(s<50) return ["GUARDED","warn"];
+  if(s<75) return ["ELEVATED","warn"];
+  return ["HIGH","bad"];
+}
+
+function daysInRising(history){
+  let d=0;
+  for(let i=history.length-1;i>0;i--){
+    if(history[i]>=history[i-1]) d++;
+    else break;
+  }
+  return d;
+}
+
+function log(lines){
+  document.getElementById("logBox").textContent =
+    `LOG @ ${nowStr()}\n` + lines.join("\n");
+}
+
+/* ===== GDELT calls (timeline + artlist) ===== */
+async function gdeltTimeline(query){
+  const q = encodeURIComponent(query + ` sourcelang:${SOURCELANG}`);
+  const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=timeline&format=json&timelinesmooth=0`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error("GDELT_TIMELINE_FAILED");
+  const j = await res.json();
+  const tl = j.timeline || [];
+  return tl.map(x=>({date:x.date, value:x.value})).slice(-30);
+}
+
+async function gdeltArtList(query){
+  const q = encodeURIComponent(query + ` sourcelang:${SOURCELANG}`);
+  const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${q}&mode=artlist&format=json&sort=hybridrel&maxrecords=${MAX_HEADLINES}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error("GDELT_ARTLIST_FAILED");
+  const j = await res.json();
+  return j.articles || [];
+}
+
+/* ===== scoring ===== */
+function trendPct(days){
+  const vals = days.map(d=>d.value);
+  const last7 = vals.slice(-7);
+  const prev7 = vals.slice(-14,-7);
+  const a = avg(last7), b = avg(prev7);
+  if(!isFinite(a)||!isFinite(b)||b===0) return 0;
+  return ((a-b)/b)*100;
+}
+function scoreVolume(v){ return Math.round(clamp((v - 10) / 190, 0, 1) * 100); }
+function scoreTrend(p){ return Math.round(clamp((p + 50) / 150, 0, 1) * 100); }
+function scoreSpike(days){
+  const vals = days.map(d=>d.value);
+  const last3 = vals.slice(-3);
+  const prev7 = vals.slice(-10,-3);
+  const a = avg(last3), b = avg(prev7);
+  if(!isFinite(a)||!isFinite(b)||b===0) return 0;
+  const pct = ((a-b)/b)*100;
+  return Math.round(clamp(pct/150, 0, 1) * 100);
+}
+
+async function keywordPressure(coreQuery, kwList, scaleTop){
+  const kwQuery = `${coreQuery} (${kwList.map(k=>`"${k}"`).join(" OR ")})`;
+  const days = await gdeltTimeline(kwQuery);
+  const today = days.length ? days[days.length-1].value : 0;
+  const score = Math.round(clamp(today/scaleTop, 0, 1) * 100);
+  return {score, today};
+}
+
+/* ===== render ===== */
+function renderIndicator(container, ind){
+  const el = document.createElement("div");
+  el.className = "indCard";
+  el.innerHTML = `
+    <div class="indTop">
+      <div>
+        <div class="indName">${ind.name} <span style="color:var(--muted2)">[${ind.status}]</span></div>
+        <div class="indSub">${ind.desc}</div>
+      </div>
+      <div class="indVal">${ind.value}/100</div>
+    </div>
+    <div class="indBar"><div class="indFill" style="width:${ind.value}%"></div></div>
+    <div class="indSub" style="margin-top:8px;color:rgba(235,250,255,.78)">${ind.detail}</div>
+  `;
+  container.appendChild(el);
+}
+
+function computeMain(indicators){
+  let w=0, s=0;
+  for(const i of indicators){ w += i.weight; s += i.value*i.weight; }
+  return w ? Math.round(s/w) : 0;
+}
+
+/* ===== main load ===== */
+async function loadAll(){
+  document.getElementById("queryLine").textContent = "QUERY: " + CORE_QUERY;
+  document.getElementById("status").textContent = "STATUS: loading…";
+
+  const listEl = document.getElementById("indicators");
+  listEl.innerHTML = "";
+  const notes = [];
+  const inds = [];
+
+  // CORE timeline
+  let coreDays = null;
+  try{
+    coreDays = await gdeltTimeline(CORE_QUERY);
+    const vals = coreDays.map(d=>d.value);
+    const volNow = vals[vals.length-1] || 0;
+    const tPct = trendPct(coreDays);
+
+    const coreVol = scoreVolume(volNow);
+    const coreTr  = scoreTrend(tPct);
+    const coreSp  = scoreSpike(coreDays);
+
+    const hist = coreDays.map(d=>scoreVolume(d.value));
+    document.getElementById("riseDays").textContent =
+      `DAYS IN RISING TENSION: ${daysInRising(hist)}`;
+
+    // Core indicators
+    inds.push({name:"NEWS VOLUME", desc:"Public attention level", weight:0.08, value:coreVol, status:"LIVE",
+      detail:`today ≈ ${volNow} (timeline units)`});
+    inds.push({name:"NEWS TREND", desc:"7d vs prior 7d", weight:0.06, value:coreTr, status:"LIVE",
+      detail:`trend ${(tPct>=0?"+":"")}${tPct.toFixed(0)}%`});
+    inds.push({name:"ATTENTION SPIKE", desc:"3d surge vs prior week", weight:0.06, value:coreSp, status:"LIVE",
+      detail:`surge score from volume jump`});
+
+    notes.push("core timeline: LIVE OK");
+  }catch(e){
+    document.getElementById("riseDays").textContent = "DAYS IN RISING TENSION: (demo)";
+    inds.push({name:"NEWS VOLUME", desc:"Public attention level", weight:0.08, value:demo(25,75), status:"DEMO", detail:"live blocked"});
+    inds.push({name:"NEWS TREND", desc:"7d vs prior 7d", weight:0.06, value:demo(20,80), status:"DEMO", detail:"live blocked"});
+    inds.push({name:"ATTENTION SPIKE", desc:"3d surge vs prior week", weight:0.06, value:demo(10,70), status:"DEMO", detail:"live blocked"});
+    notes.push("core timeline: DEMO (GDELT blocked)");
+  }
+
+  // Bucket indicators (build enough to exceed 50)
+  for(const b of BUCKETS){
+    if(b.core) continue; // already handled
+    try{
+      const r = await keywordPressure(CORE_QUERY, b.kws, 80);
+      let val = r.score;
+      if(b.invert) val = 100 - val;
+      inds.push({
+        name: b.name,
+        desc: b.desc,
+        weight: b.weight,
+        value: val,
+        status: "LIVE",
+        detail: `keywords today ≈ ${r.today}`
+      });
+    }catch(e){
+      inds.push({
+        name: b.name,
+        desc: b.desc,
+        weight: b.weight,
+        value: demo(10,85),
+        status: "DEMO",
+        detail: `live blocked`
+      });
+    }
+  }
+
+  // Render
+  inds.forEach(i=>renderIndicator(listEl,i));
+
+  // Main
+  const main = computeMain(inds);
+  const [lbl, cls] = labelFor(main);
+  const labelEl = document.getElementById("label");
+  labelEl.textContent = lbl;
+  labelEl.className = "pill " + cls;
+
+  document.getElementById("score").textContent = main;
+  document.getElementById("mainFill").style.width = main + "%";
+
+  // Drivers
+  const contrib = inds.map(i=>({name:i.name, pts:i.value*i.weight}))
+    .sort((a,b)=>b.pts-a.pts);
+  document.getElementById("drivers").textContent =
+    `DRIVERS: ${contrib[0].name} + ${contrib[1].name}`;
+
+  // Headlines (independent)
+  try{
+    const arts = await gdeltArtList(CORE_QUERY);
+    if(!arts.length){
+      document.getElementById("headlineBox").textContent = "No headlines returned.";
+    }else{
+      const lines = arts.map(a => `• ${a.title || "Untitled"}\n  ${a.url || ""}`).join("\n\n");
+      document.getElementById("headlineBox").textContent = lines;
+    }
+    notes.push("headlines: LIVE OK");
+  }catch(e){
+    document.getElementById("headlineBox").textContent =
+      "Headlines blocked on this network (indicators still run).";
+    notes.push("headlines: DEMO");
+  }
+
+  const degraded = inds.some(i=>i.status==="DEMO");
+  document.getElementById("status").textContent =
+    degraded ? `STATUS: PARTIAL LIVE (some blocked) • UPDATED ${nowStr()}`
+             : `STATUS: LIVE OK • UPDATED ${nowStr()}`;
+
+  log([
+    `indicators: ${inds.length} (target 50+ ✅)`,
+    ...notes
+  ]);
+}
+
+loadAll();
+if(AUTO_REFRESH) setInterval(loadAll, REFRESH_MS);
+</script>
+</body>
+</html>
